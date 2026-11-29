@@ -3,8 +3,8 @@ VERSION:3.0
 N:Ahsan;Mherub;;;
 FN:Mherub Ahsan
 EMAIL;TYPE=INTERNET,WORK:mherub@iamahsan.org
-URL:https://iamahsan.org
-URL;TYPE=LinkedIn:https://www.linkedin.com/in/mherub-ahsan-27967b117/
-URL;TYPE=GitHub:https://github.com/mherub004
-NOTE:IT systems, cloud infrastructure and automation.
+URL:https://iamahsan.org/
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/mherub-ahsan-27967b117/
+X-SOCIALPROFILE;TYPE=github:https://github.com/mherub004
+NOTE:IT systems, cloud infrastructure and automation. Personal website: https://iamahsan.org/
 END:VCARD
