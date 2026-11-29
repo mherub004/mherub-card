@@ -1,26 +1,24 @@
 (function () {
   var cardUrl = "https://card.iamahsan.org/";
-  var vcardUrl = "https://card.iamahsan.org/mherub-ahsan.vcf";
-  var feedback = document.getElementById("action-feedback");
+  var feedback = document.getElementById("feedback");
   var year = document.getElementById("year");
 
   if (year) year.textContent = new Date().getFullYear();
 
-  function showMessage(message) {
+  function announce(message) {
     if (!feedback) return;
     feedback.textContent = message;
-    window.setTimeout(function () { feedback.textContent = ""; }, 2800);
   }
 
-  function copyText(value, successMessage) {
+  function copyLink() {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(value).then(function () {
-        showMessage(successMessage);
+      navigator.clipboard.writeText(cardUrl).then(function () {
+        announce("LINK COPIED — READY TO SHARE");
       }).catch(function () {
-        showMessage(value);
+        announce("Copy unavailable. Share this address: " + cardUrl);
       });
     } else {
-      showMessage(value);
+      announce("Share this address: " + cardUrl);
     }
   }
 
@@ -30,21 +28,17 @@
       if (navigator.share) {
         navigator.share({
           title: "Mherub Ahsan — Contact",
-          text: "Save my contact details.",
+          text: "My contact card. Save my details or get in touch.",
           url: cardUrl
         }).catch(function (error) {
-          if (error && error.name !== "AbortError") showMessage("Share cancelled or unavailable.");
+          if (error && error.name !== "AbortError") announce("Sharing is unavailable on this device. Use Copy Link instead.");
         });
       } else {
-        copyText(cardUrl, "CARD LINK COPIED");
+        copyLink();
       }
     });
   }
 
-  var copyLink = document.getElementById("copy-link");
-  if (copyLink) {
-    copyLink.addEventListener("click", function () {
-      copyText(cardUrl, "CARD LINK COPIED");
-    });
-  }
+  var copyButton = document.getElementById("copy-link");
+  if (copyButton) copyButton.addEventListener("click", copyLink);
 })();
